@@ -1,0 +1,7 @@
+import sharp from 'sharp'
+const svg = (pad, r) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="n" x2="1" y2=".3"><stop stop-color="#19f0d8"/><stop offset=".38" stop-color="#2b8cff"/><stop offset=".7" stop-color="#9a4dff"/><stop offset="1" stop-color="#ff3fae"/></linearGradient><linearGradient id="p" x2="0" y2="1"><stop stop-color="#1b1f3a"/><stop offset="1" stop-color="#05060c"/></linearGradient></defs>
+<rect width="512" height="512" fill="#000" rx="${r}"/><g transform="translate(256 256) scale(${pad}) translate(-256 -256)"><rect x="34" y="34" width="444" height="444" rx="100" fill="url(#p)" stroke="url(#n)" stroke-width="14"/>
+<path d="M84 316c-8-34-4-62 26-70 42-8 70-16 98-36 30-22 66-30 104-30 44 0 74 24 104 50 24 4 38 22 34 60l-6 26h-32a42 42 0 0 0-84 0H196a42 42 0 0 0-84 0z" fill="url(#n)"/><path d="M212 236c22-18 50-28 80-30v32zM310 206c26 2 48 14 68 34l-68-2z" fill="#080a16"/>
+<g fill="#080a16" stroke="#fff" stroke-width="10"><circle cx="154" cy="318" r="30"/><circle cx="370" cy="318" r="30"/></g><path d="M110 382h292" stroke="url(#n)" stroke-width="12" stroke-linecap="round"/></g></svg>`
+const out = (s, n, size) => sharp(Buffer.from(s)).resize(size, size).png().toFile('public/' + n)
+await out(svg(1, 110), 'icon-192.png', 192); await out(svg(1, 110), 'icon-512.png', 512); await out(svg(.78, 0), 'icon-maskable-512.png', 512); await out(svg(.92, 0), 'icon-180.png', 180)
